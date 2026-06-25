@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MGI ADS — Premium clothing manufacturer design system. HSL tokens only. */
+
+@layer base {
+  :root {
+    /* Brand palette */
+    --mgi-gray: 213 14% 86%;       /* #D9DEE3 */
+    --mgi-navy: 232 64% 19%;        /* #111B4D */
+    --mgi-blue: 203 62% 56%;        /* #4AA0D5 */
+    --mgi-yellow: 53 100% 48%;      /* #F4D800 */
+    --mgi-red: 0 100% 59%;          /* #FF2E2E */
+
+    /* Semantic */
+    --background: 0 0% 100%;
+    --foreground: 232 64% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 232 64% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 64% 12%;
+
+    --primary: 232 64% 19%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 213 14% 92%;
+    --secondary-foreground: 232 64% 19%;
+
+    --muted: 213 14% 95%;
+    --muted-foreground: 232 20% 35%;
+
+    --accent: 53 100% 48%;
+    --accent-foreground: 232 64% 19%;
+
+    --destructive: 0 100% 59%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 14% 86%;
+    --input: 213 14% 90%;
+    --ring: 232 64% 19%;
+
+    --radius: 0.125rem;
+
+    /* Gradients & shadows */
+    --gradient-hero: linear-gradient(135deg, hsl(232 64% 19%) 0%, hsl(232 64% 12%) 60%, hsl(203 62% 30%) 100%);
+    --gradient-accent: linear-gradient(90deg, hsl(53 100% 48%), hsl(43 100% 55%));
+    --shadow-hard: 6px 6px 0 0 hsl(232 64% 19%);
+    --shadow-hard-accent: 6px 6px 0 0 hsl(53 100% 48%);
+    --shadow-elev: 0 20px 50px -20px hsl(232 64% 19% / 0.35);
+
+    --font-display: 'Archivo Black', 'Archivo', system-ui, sans-serif;
+    --font-body: 'Archivo', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --sidebar-background: 232 64% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 53 100% 48%;
+    --sidebar-primary-foreground: 232 64% 12%;
+    --sidebar-accent: 232 50% 18%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 232 40% 22%;
+    --sidebar-ring: 53 100% 48%;
+  }
+
+  .dark { /* keep defaults; site is light-first */
+    --background: 232 64% 8%;
+    --foreground: 0 0% 95%;
+    --card: 232 60% 12%;
+    --card-foreground: 0 0% 95%;
+    --primary: 53 100% 48%;
+    --primary-foreground: 232 64% 12%;
+    --muted: 232 40% 16%;
+    --muted-foreground: 213 14% 75%;
+    --border: 232 40% 22%;
+    --input: 232 40% 22%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: -0.01em; line-height: 1; }
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+}
+
+@layer components {
+  .container-mgi { @apply mx-auto w-full max-w-7xl px-5 md:px-8; }
+
+  /* Halftone print pattern accent */
+  .bg-halftone {
+    background-image: radial-gradient(hsl(var(--mgi-navy) / 0.12) 1px, transparent 1.2px);
+    background-size: 10px 10px;
+  }
+  .bg-diagonal {
+    background-image: repeating-linear-gradient(
+      45deg,
+      hsl(var(--mgi-navy)) 0 12px,
+      hsl(var(--mgi-yellow)) 12px 24px
+    );
+  }
+
+  .badge-tag {
+    @apply inline-flex items-center gap-1.5 border border-current px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] font-mono;
+  }
+
+  .btn-hard {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-primary bg-primary px-6 py-3 text-sm font-bold uppercase tracking-wider text-primary-foreground transition-all hover:-translate-x-1 hover:-translate-y-1;
+    box-shadow: var(--shadow-hard-accent);
+  }
+  .btn-hard:hover { box-shadow: 10px 10px 0 0 hsl(var(--mgi-yellow)); }
+
+  .btn-yellow {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-primary px-6 py-3 text-sm font-bold uppercase tracking-wider text-primary transition-all hover:-translate-x-1 hover:-translate-y-1;
+    background: hsl(var(--mgi-yellow));
+    box-shadow: 6px 6px 0 0 hsl(var(--mgi-navy));
+  }
+  .btn-yellow:hover { box-shadow: 10px 10px 0 0 hsl(var(--mgi-navy)); }
+
+  .btn-outline-hard {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-primary bg-background px-6 py-3 text-sm font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground;
+  }
+}

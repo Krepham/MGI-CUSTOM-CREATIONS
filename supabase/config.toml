@@ -1,0 +1,10 @@
+project_id = "nppzlmbhobbfbmuzalmb"
+
+[functions.notify-order]
+verify_jwt = false
+
+[functions.submit-payment]
+verify_jwt = false
+
+[functions.tracking-lookup]
+verify_jwt = false
